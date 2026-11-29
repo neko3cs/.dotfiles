@@ -101,6 +101,27 @@ EOF
 install_codex() {
   curl -fsSL https://chatgpt.com/codex/install.sh | sh
 }
+install_go_tools() {
+  if ! command -v go > /dev/null 2>&1; then
+    echo "go is not installed. Skipping go-tools.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/go-tools.txt" | xargs -r -L 1 go install
+}
+install_dotnet_tools() {
+  if ! command -v dotnet > /dev/null 2>&1; then
+    echo "dotnet is not installed. Skipping dotnet-tools.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/dotnet-tools.txt" | xargs -r -L 1 dotnet tool update --global
+}
+install_agent_skills() {
+  if ! command -v npx > /dev/null 2>&1; then
+    echo "npx is not installed. Skipping agent-skills.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/agent-skills.txt" | xargs -r -L 1 npx --yes skills add -g -y
+}
 
 sudo dnf update -y
 
@@ -119,6 +140,9 @@ install_starship
 install_gcm
 install_claudecode
 install_codex
+install_go_tools
+install_dotnet_tools
+install_agent_skills
 zsh $SCRIPT_ROOT/set_completions.sh
 /usr/bin/pwsh -File $SCRIPT_ROOT/Set-Completions.ps1
 
