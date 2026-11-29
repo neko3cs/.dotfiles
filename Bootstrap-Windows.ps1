@@ -52,6 +52,34 @@ function Invoke-EnableWindowsOptionalFeature {
     Write-Output "Please restart OS..."
   }
 }
+function Install-GoTools {
+  if (-not (Get-Command go -ErrorAction SilentlyContinue)) {
+    Write-Warning 'go is not installed. Skipping go-tools.txt.'
+    return
+  }
+  Get-Content (Join-Path $PSScriptRoot 'go-tools.txt') | Where-Object { $_.Trim() } | ForEach-Object {
+    go install $_.Trim()
+  }
+}
+function Install-DotnetTools {
+  if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
+    Write-Warning 'dotnet is not installed. Skipping dotnet-tools.txt.'
+    return
+  }
+  Get-Content (Join-Path $PSScriptRoot 'dotnet-tools.txt') | Where-Object { $_.Trim() } | ForEach-Object {
+    dotnet tool update --global $_.Trim()
+  }
+}
+function Install-AgentSkills {
+  if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
+    Write-Warning 'npx is not installed. Skipping agent-skills.txt.'
+    return
+  }
+  Get-Content (Join-Path $PSScriptRoot 'agent-skills.txt') | Where-Object { $_.Trim() } | ForEach-Object {
+    $skillArgs = $_.Trim() -split '\s+'
+    npx --yes skills add @skillArgs -g -y
+  }
+}
 
 try {
   Get-Command winget -ErrorAction Stop | Out-Null
@@ -70,7 +98,14 @@ winget import `
   --ignore-unavailable `
   --accept-package-agreements `
   --accept-source-agreements
+$env:PATH = @(
+  [Environment]::GetEnvironmentVariable('Path', 'Machine')
+  [Environment]::GetEnvironmentVariable('Path', 'User')
+) -join ';'
 . (Join-Path $PSScriptRoot 'Set-DotFiles.ps1')
+Install-GoTools
+Install-DotnetTools
+Install-AgentSkills
 . (Join-Path $PSScriptRoot 'Set-Completions.ps1')
 Set-Wsl2Fedora
 Invoke-EnableWindowsOptionalFeature

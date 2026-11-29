@@ -72,6 +72,27 @@ function install_homebrew() {
     eval "$(/usr/local/bin/brew shellenv)"
   fi
 }
+function install_go_tools() {
+  if ! command -v go >/dev/null 2>&1; then
+    echo "go is not installed. Skipping go-tools.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/go-tools.txt" | xargs -r -L 1 go install
+}
+function install_dotnet_tools() {
+  if ! command -v dotnet >/dev/null 2>&1; then
+    echo "dotnet is not installed. Skipping dotnet-tools.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/dotnet-tools.txt" | xargs -r -L 1 dotnet tool update --global
+}
+function install_agent_skills() {
+  if ! command -v npx >/dev/null 2>&1; then
+    echo "npx is not installed. Skipping agent-skills.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/agent-skills.txt" | xargs -r -L 1 npx --yes skills add -g -y
+}
 
 softwareupdate --install
 
@@ -84,5 +105,8 @@ brew autoremove
 brew cleanup
 brew doctor
 zsh $SCRIPT_ROOT/set_dotfiles.sh
+install_go_tools
+install_dotnet_tools
+install_agent_skills
 zsh $SCRIPT_ROOT/set_completions.sh
 pwsh -File $SCRIPT_ROOT/Set-Completions.ps1
