@@ -34,6 +34,9 @@
           "PackageIdentifier": "GitHub.cli"
         },
         {
+          "PackageIdentifier": "GnuWin32.Make"
+        },
+        {
           "PackageIdentifier": "GoLang.Go"
         },
         {
