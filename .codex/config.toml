@@ -1,4 +1,3 @@
-model_provider = "openai" # openai/ollama/azure
 model = "gpt-6.1-sol"
 model_reasoning_effort = "medium"
 
@@ -14,11 +13,6 @@ network_access = true
 
 [shell_environment_policy]
 exclude = ["*_API_KEY", "*_TOKEN", "*_SECRET"]
-
-[model_providers.azure]
-name = "Azure"
-base_url = ""
-env_key = "AZURE_OPENAI_API_KEY"
 
 [features]
 js_repl = false
