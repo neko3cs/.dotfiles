@@ -99,7 +99,8 @@ EOF
   sudo dnf install -y claude-code
 }
 install_codex() {
-  curl -fsSL https://chatgpt.com/codex/install.sh | sh
+  # インストール後の起動確認を省略し、bootstrap の後続処理を続ける。
+  curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 }
 install_go_tools() {
   if ! command -v go > /dev/null 2>&1; then
