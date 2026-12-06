@@ -1,0 +1,13 @@
+android-cli-plugin@antigravity-plugins-official
+canva@antigravity-plugins-partners
+chrome-devtools-plugin@antigravity-plugins-official
+cloudflare@antigravity-plugins-partners
+firebase@antigravity-plugins-official
+gcalendar@antigravity-plugins-official
+gdocs@antigravity-plugins-official
+gdrive@antigravity-plugins-official
+gmail@antigravity-plugins-official
+google-cloud-developer@antigravity-plugins-official
+google-developer-knowledge@antigravity-plugins-official
+gsheets@antigravity-plugins-official
+gslides@antigravity-plugins-official
