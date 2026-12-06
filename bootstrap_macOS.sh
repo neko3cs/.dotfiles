@@ -4,8 +4,9 @@ set -e
 SCRIPT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 function set_macOS_defaults() {
-  # General: 外観モードの自動切替を無効化（ライトモード固定）
+  # General: 外観モードをライトモード固定に設定
   defaults write NSGlobalDomain AppleInterfaceStyleSwitchesAutomatically -bool false
+  defaults delete NSGlobalDomain AppleInterfaceStyle 2>/dev/null || true
   # General: 全ての拡張子を表示
   defaults write NSGlobalDomain AppleShowAllExtensions -bool true
   # General: フルキーボードアクセスを有効化 (Tabキーですべてのコントロールを選択可能に)
