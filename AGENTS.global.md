@@ -18,6 +18,7 @@ Use the fixed agent name and email address regardless of the model in use.
 
 | Agent | Trailer |
 | --- | --- |
+| Antigravity | `Co-Authored-By: Antigravity <noreply@google.com>` |
 | Claude Code | `Co-Authored-By: Claude Code <noreply@anthropic.com>` |
 | Codex | `Co-Authored-By: Codex <noreply@openai.com>` |
 | GitHub Copilot | `Co-Authored-By: Copilot <223556219+Copilot@users.noreply.github.com>` |
