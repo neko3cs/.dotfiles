@@ -55,7 +55,7 @@ the repo root — do not create directories for them.
 bootstrap_macOS.sh  bootstrap_fedora.sh  Bootstrap-Windows.ps1
 set_dotfiles.sh  Set-DotFiles.ps1  set_completions.sh  Set-Completions.ps1
 dnf-packages.txt  winget-package.json  msstore-apps.json  go-tools.txt
-dotnet-tools.txt  vscode-extensions.txt  agent-skills.txt
+dotnet-tools.txt  vscode-extensions.txt  agent-skills.txt  antigravity-plugins.txt
 ```
 
 **Multiple destinations** (cannot live at a single mirror path):
@@ -148,6 +148,10 @@ instead, send `initialize` then `thread/start` to `codex app-server` and watch f
   tracked file stays cross-platform (macOS/Linux/Windows) and symlinked. On Windows, `npx skills`
   NTFS junctions under `~/.gemini/config/skills/` are also skipped by Antigravity, so pointing
   `skills.json` directly at the real directories in `~/.agents/skills` avoids that too.
+- **Antigravity's `.gemini/config/config.json` `plugins` map only toggles enabled/disabled state;
+  it does not install plugins.** Marketplace plugins are tracked in `antigravity-plugins.txt`
+  (`plugin@marketplace`) for manual installation via `agy plugin install` and are intentionally
+  omitted from `bootstrap_*` because Marketplace installs require an active `agy` sign-in.
 - **Codex permission routing is documented in `codex-guard.py`'s docstring.** Two things that are
   not written there: decision precedence is forbidden > prompt > allow, and `permission_profiles`
   is enterprise-only (`requirements.toml`) — do not use it, and do not re-investigate it.
