@@ -4,8 +4,8 @@ set -e
 SCRIPT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 function set_macOS_defaults() {
-  # General: 外観モードを「自動」に設定
-  defaults write NSGlobalDomain AppleInterfaceStyleSwitchesAutomatically -bool true
+  # General: 外観モードの自動切替を無効化（ライトモード固定）
+  defaults write NSGlobalDomain AppleInterfaceStyleSwitchesAutomatically -bool false
   # General: 全ての拡張子を表示
   defaults write NSGlobalDomain AppleShowAllExtensions -bool true
   # General: フルキーボードアクセスを有効化 (Tabキーですべてのコントロールを選択可能に)
@@ -21,16 +21,29 @@ function set_macOS_defaults() {
   # General: スペルの自動修正を無効化
   defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
+  # Keyboard: F1〜F12を標準のファンクションキーとして使用
+  defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
+  # Keyboard: Fn / 地球儀キーの動作を「入力ソースを変更」に設定
+  defaults write com.apple.HIToolbox AppleFnUsageType -int 1
+  # Keyboard: Caps Lock を Control キーにリマップ
+  defaults -currentHost write NSGlobalDomain com.apple.keyboard.modifiermapping.0-0-0 -array '<dict><key>HIDKeyboardModifierMappingSrc</key><integer>30064771129</integer><key>HIDKeyboardModifierMappingDst</key><integer>30064771300</integer></dict>'
+
   # Kotoeri: ライブ変換を有効化
   defaults write com.apple.inputmethod.Kotoeri JIMPrefLiveConversionKey -bool true
+  # Kotoeri: ¥キーでバックスラッシュを入力
+  defaults write com.apple.inputmethod.Kotoeri JIMPrefCharacterForYenKey -int 1
+  # Kotoeri: 日本語入力の自動修正を無効化
+  defaults write com.apple.inputmethod.Kotoeri JIMPrefAutocorrectionKey -bool false
 
-  # Finder: デフォルトの表示方式をアイコン表示にする
-  defaults write com.apple.finder FXPreferredViewStyle -string "icnv"
+  # Finder: デフォルトの表示方式をカラム表示にする
+  defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
+  # Finder: 新規ウィンドウでホームフォルダを開く
+  defaults write com.apple.finder NewWindowTarget -string "PfHm"
   # Finder: フォルダを常に先頭に表示
   defaults write com.apple.finder _FXSortFoldersFirst -bool true
   # Finder: デスクトップでもフォルダを常に先頭に表示
   defaults write com.apple.finder _FXSortFoldersFirstOnDesktop -bool true
-  # Finder: 検索時にデフォルトで現在のフォルダを検索
+  # Finder: 検索時にデフォルトで「この Mac」を検索
   defaults write com.apple.finder FXDefaultSearchScope -string "SCev"
   # Finder: 30日後にゴミ箱を空にする
   defaults write com.apple.finder FXRemoveOldTrashItems -bool true
@@ -45,19 +58,40 @@ function set_macOS_defaults() {
   defaults write com.apple.dock minimize-to-application -bool true
   # Dock: アイコンサイズを設定
   defaults write com.apple.dock tilesize -int 66
+  # Dock: 最新の使用状況に基づいて操作スペースを自動的に並べ替えない
+  defaults write com.apple.dock mru-spaces -bool false
+  # Dock: ホットコーナー（左上: Launchpad、右下: 無効）
+  defaults write com.apple.dock wvous-tl-corner -int 11
+  defaults write com.apple.dock wvous-tl-modifier -int 0
+  defaults write com.apple.dock wvous-br-corner -int 1
+  defaults write com.apple.dock wvous-br-modifier -int 0
 
-  # Trackpad: タップでクリックを有効化
+  # Trackpad / Mouse: タップでクリックを有効化
   defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
-  # Trackpad: Bluetoothトラックパッドでもタップでクリックを有効化
+  # Trackpad / Mouse: Bluetoothトラックパッドでもタップでクリックを有効化
   defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
-  # Trackpad: マウスのタップ挙動を設定
+  # Trackpad / Mouse: マウスのタップ挙動を設定
   defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-  # Trackpad: システム全体でタップでクリックを有効化
+  # Trackpad / Mouse: システム全体でタップでクリックを有効化
   defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
-  # Trackpad: 3本指でのドラッグを有効化
+  # Trackpad / Mouse: 3本指でのドラッグを有効化
   defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true
-  # Trackpad: Bluetoothトラックパッドでも3本指ドラッグを有効化
+  # Trackpad / Mouse: Bluetoothトラックパッドでも3本指ドラッグを有効化
   defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerDrag -bool true
+  # Trackpad / Mouse: トラックパッド・マウスの軌跡の速さを設定
+  defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
+  defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
+
+  # WindowManager: 壁紙をクリックしてデスクトップを表示を無効化
+  defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+  # WindowManager: タイル表示されたウィンドウの余白を無効化
+  defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+
+  # Control Center: メニューバーに Bluetooth / AirDrop / Time Machine を表示し、Siri を非表示
+  defaults -currentHost write com.apple.controlcenter Bluetooth -int 2
+  defaults -currentHost write com.apple.controlcenter AirDrop -int 2
+  defaults -currentHost write com.apple.controlcenter TimeMachine -int 2
+  defaults -currentHost write com.apple.controlcenter Siri -int 8
 
   # Desktop Services: ネットワークドライブで .DS_Store を作成しない
   defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
