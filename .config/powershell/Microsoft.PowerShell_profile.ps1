@@ -92,7 +92,10 @@ if ($IsWindows)
 } elseif ($IsMacOS)
 {
   # Prompt Design
-  Invoke-Expression (& '/usr/local/bin/starship' init powershell --print-full-init | Out-String)
+  if (Get-Command starship -ErrorAction SilentlyContinue)
+  {
+    Invoke-Expression (& starship init powershell --print-full-init | Out-String)
+  }
   # Alias
   Set-Alias -Name lg -Value 'lazygit'
 }
