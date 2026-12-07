@@ -35,7 +35,6 @@ brew "ollama"
 brew "osv-scanner"
 brew "oven-sh/bun/bun", trusted: true
 brew "postgresql@17"
-brew "powershell"
 brew "protobuf"
 brew "rbenv"
 brew "redis"
