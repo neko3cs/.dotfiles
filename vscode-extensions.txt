@@ -1,6 +1,5 @@
 3w36zj6.textlint
 angular.ng-template
-anthropic.claude-code
 bierner.markdown-mermaid
 bradlc.vscode-tailwindcss
 davidanson.vscode-markdownlint
@@ -32,8 +31,6 @@ ms-vscode-remote.remote-containers
 ms-vscode.powershell
 ms-vsliveshare.vsliveshare
 oderwat.indent-rainbow
-openai.chatgpt
-openai.codex-audio
 pkief.material-icon-theme
 redhat.vscode-yaml
 richie5um2.vscode-sort-json
