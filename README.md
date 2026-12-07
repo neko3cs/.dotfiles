@@ -39,6 +39,7 @@ cd $HOME && git clone https://github.com/neko3cs/.dotfiles.git && cd $HOME/.dotf
 | [.NET SDK](https://dotnet.microsoft.com/ja-jp/download)                                | homebrewにもあるけど、旧バージョンも入れたいなら個別に入れたほうがいい |
 | [Happy Hacking Keyboard - ダウンロード - PFU](https://happyhackingkb.com/jp/download/) | キーボードのドライバー更新など                                         |
 | [Logi Options+Plus](https://www.logicool.co.jp/ja-jp/software/logi-options-plus.html)  | -                                                                      |
+| [PowerShell](https://github.com/PowerShell/PowerShell/releases)                        | homebrew版はdotnet formulaに依存するため、公式.pkgから入れる           |
 | [VMWare Fusion](https://support.broadcom.com/group/ecx/downloads)                      | Broadcom Support Portalからダウンロード                                |
 | [VOICEVOX](https://voicevox.hiroshiba.jp/)                                             |                                                                        |
 
