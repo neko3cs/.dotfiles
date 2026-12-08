@@ -15,6 +15,7 @@
         "command(regex:gh repo view(\\s[\\s\\S]*)?)",
         "command(regex:gh label list(\\s[\\s\\S]*)?)",
         "command(regex:gh run (view|list|watch)(\\s[\\s\\S]*)?)",
+        "command(regex:gh workflow(\\s[\\s\\S]*)?)",
         "command(regex:gh release (view|list|create|edit|upload|download)(\\s[\\s\\S]*)?)",
         "command(regex:xcodebuild test(\\s[\\s\\S]*)?)",
         "command(regex:swiftlint --quiet(\\s[\\s\\S]*)?)",
