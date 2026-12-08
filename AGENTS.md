@@ -134,8 +134,10 @@ instead, send `initialize` then `thread/start` to `codex app-server` and watch f
 - **Antigravity's `globalPermissionGrants` command matching (`antigravity.google/docs/permissions.md`)**:
   Business/Enterprise accounts use "Previous permission settings", where `command(...)` and
   `unsandboxed(...)` are separate actions (`BypassSandbox: true` checks `unsandboxed(...)`, not
-  `command(...)`), whereas personal accounts use `command(...)` for both (and ignore `unsandboxed`
-  with a warning). Keep both in `deny` and `ask` so cross-account dotfiles stay protected.
+  `command(...)`), whereas personal accounts (V2, `permissionGrantsV2Migrated: true`) use
+  `command(...)` for both and drop `unsandboxed(...)` on migration. This repo targets personal
+  accounts only, so `.gemini/config/config.json` stays on V2 (`command(...)` only, with the V2
+  migration flags set so `allow` entries without an `unsandboxed` pair are not stripped on deploy).
   On Windows shells, commands that cannot be cleanly split disable prefix matching and require
   either a character-for-character match or a full-line `regex:` rule (with trailing `.*` or
   `(\s.*)?`). When commands *are* token-split (macOS/Linux), each whitespace-separated token in
