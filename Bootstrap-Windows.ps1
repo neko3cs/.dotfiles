@@ -19,6 +19,7 @@ function Set-Wsl2Fedora {
 function Invoke-EnableWindowsOptionalFeature {
   $OptionalFeatures = @(
     "Microsoft-Hyper-V-All"
+    "Containers-DisposableClientVM"
     "Microsoft-Windows-Subsystem-Linux"
     "VirtualMachinePlatform"
     "IIS-WebServerRole"
@@ -42,7 +43,7 @@ function Invoke-EnableWindowsOptionalFeature {
       }
       default {
         Write-Host "Enabling '$Feature'..."
-        Enable-WindowsOptionalFeature -Online -FeatureName $Feature -NoRestart
+        Enable-WindowsOptionalFeature -Online -FeatureName $Feature -NoRestart -All:($Feature -eq 'Containers-DisposableClientVM')
         $RebootRequired = $true
         Write-Host "'$Feature' has been enabled."
       }
