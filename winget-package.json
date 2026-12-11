@@ -22,6 +22,9 @@
           "PackageIdentifier": "CubeSoft.CubePDF"
         },
         {
+          "PackageIdentifier": "CubeSoft.CubePDFUtility"
+        },
+        {
           "PackageIdentifier": "EclipseAdoptium.Temurin.17.JDK"
         },
         {
