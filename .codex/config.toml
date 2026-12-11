@@ -74,8 +74,9 @@ enabled = true
 [plugins."dotnet11@dotnet-agent-skills"]
 enabled = true
 
-# Git の marketplace だけを置く。ローカルパスの marketplace
-# (openai-bundled など) はマシンごとに Codex が書き込むので含めない。
 [marketplaces.dotnet-agent-skills]
 source_type = "git"
 source = "https://github.com/dotnet/skills.git"
+
+[desktop.appearanceLightChromeTheme.fonts]
+code = '"HackGen Console NF"'
