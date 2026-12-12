@@ -71,6 +71,16 @@ function Install-DotnetTools {
     dotnet tool update --global $_.Trim()
   }
 }
+function Install-CargoTools {
+  if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
+    Write-Warning 'cargo is not installed. Skipping cargo-tools.txt.'
+    return
+  }
+  Get-Content (Join-Path $PSScriptRoot 'cargo-tools.txt') | Where-Object { $_.Trim() } | ForEach-Object {
+    $cargoArgs = $_.Trim() -split '\s+'
+    cargo install --locked @cargoArgs
+  }
+}
 function Install-AgentSkills {
   if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
     Write-Warning 'npx is not installed. Skipping agent-skills.txt.'
@@ -106,6 +116,7 @@ $env:PATH = @(
 . (Join-Path $PSScriptRoot 'Set-DotFiles.ps1')
 Install-GoTools
 Install-DotnetTools
+Install-CargoTools
 Install-AgentSkills
 . (Join-Path $PSScriptRoot 'Set-Completions.ps1')
 Set-Wsl2Fedora
