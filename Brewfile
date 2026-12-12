@@ -24,6 +24,7 @@ brew "jq"
 brew "lazygit"
 brew "llvm"
 brew "mas"
+brew "mole"
 brew "mono-libgdiplus"
 brew "muter-mutation-testing/formulae/muter", trusted: true
 brew "mysql"
