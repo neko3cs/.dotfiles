@@ -53,15 +53,16 @@ brew "xmake"
 brew "yq"
 brew "zsh"
 cask "1password"
+cask "1password-cli"
 cask "android-studio"
-cask "antigravity-cli"
 cask "antigravity"
+cask "antigravity-cli"
 cask "appcleaner"
 cask "azure-cli"
 cask "canva"
 cask "chatgpt"
-cask "claude-code@latest"
 cask "claude"
+cask "claude-code@latest"
 cask "codeql"
 cask "codex"
 cask "copilot-cli"
@@ -91,7 +92,6 @@ cask "visual-studio-code"
 cask "vlc"
 cask "zoom"
 mas "1Password for Safari", id: 1569813296
-mas "iMovie", id: 408981434
 mas "Keynote", id: 361285480
 mas "Kindle", id: 302584613
 mas "LINE", id: 539883307
@@ -101,6 +101,7 @@ mas "RunCatNeo", id: 6757801838
 mas "Swift Playground", id: 1496833156
 mas "Windows App", id: 1295203466
 mas "Xcode", id: 497799835
+mas "iMovie", id: 408981434
 tap "azure/functions", trusted: { formulae: ["azure-functions-core-tools"] }
 tap "hashicorp/tap"
 tap "muter-mutation-testing/formulae"
