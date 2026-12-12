@@ -121,6 +121,13 @@ function install_dotnet_tools() {
   fi
   cat "$SCRIPT_ROOT/dotnet-tools.txt" | xargs -r -L 1 dotnet tool update --global
 }
+function install_cargo_tools() {
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "cargo is not installed. Skipping cargo-tools.txt."
+    return
+  fi
+  cat "$SCRIPT_ROOT/cargo-tools.txt" | xargs -r -L 1 cargo install --locked
+}
 function install_agent_skills() {
   if ! command -v npx >/dev/null 2>&1; then
     echo "npx is not installed. Skipping agent-skills.txt."
@@ -142,6 +149,7 @@ brew doctor
 zsh $SCRIPT_ROOT/set_dotfiles.sh
 install_go_tools
 install_dotnet_tools
+install_cargo_tools
 install_agent_skills
 zsh $SCRIPT_ROOT/set_completions.sh
 pwsh -File $SCRIPT_ROOT/Set-Completions.ps1
