@@ -112,6 +112,9 @@
           "PackageIdentifier": "Rustlang.Rustup"
         },
         {
+          "PackageIdentifier": "seerge.g-helper"
+        },
+        {
           "PackageIdentifier": "Starship.Starship"
         },
         {
