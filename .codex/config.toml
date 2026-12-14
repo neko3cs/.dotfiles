@@ -74,9 +74,16 @@ enabled = true
 [plugins."dotnet11@dotnet-agent-skills"]
 enabled = true
 
+[plugins."dev-process-kit@dev-process-kit"]
+enabled = true
+
 [marketplaces.dotnet-agent-skills]
 source_type = "git"
 source = "https://github.com/dotnet/skills.git"
+
+[marketplaces.dev-process-kit]
+source_type = "git"
+source = "https://github.com/neko3cs/dev-process-kit.git"
 
 [desktop.appearanceLightChromeTheme.fonts]
 code = '"HackGen Console NF"'
