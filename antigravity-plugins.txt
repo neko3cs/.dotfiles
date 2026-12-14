@@ -11,3 +11,4 @@ google-cloud-developer@antigravity-plugins-official
 google-developer-knowledge@antigravity-plugins-official
 gsheets@antigravity-plugins-official
 gslides@antigravity-plugins-official
+https://github.com/neko3cs/dev-process-kit/plugins/dev-process-kit
