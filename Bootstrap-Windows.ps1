@@ -12,42 +12,44 @@ function Set-WindowsDefaults {
       Path = "$CurrentVersion\Themes\Personalize"
       Kind = 'DWord'
       Values = @{
-        AppsUseLightTheme = 1
-        SystemUsesLightTheme = 1
+        AppsUseLightTheme = 1    # アプリの表示モードをライトにする。
+        SystemUsesLightTheme = 1 # Windowsの表示モードをライトにする。
       }
     }
     @{
       Path = "$CurrentVersion\Explorer\Advanced"
       Kind = 'DWord'
       Values = @{
-        TaskbarAl = 0       # Align the taskbar to the left.
-        TaskbarDa = 0       # Hide the Widgets button.
-        HideFileExt = 0     # Show file extensions.
-        Hidden = 1          # Show hidden files and folders.
-        AutoCheckSelect = 1 # Show item check boxes.
+        TaskbarAl = 0       # スタートボタンを含むタスクバーのアイコンを左寄せにする。
+        TaskbarDa = 0       # タスクバーのウィジェットボタンを非表示にする。
+        HideFileExt = 0     # エクスプローラーで既知のファイルの拡張子を表示する。
+        Hidden = 1          # エクスプローラーで隠しファイルと隠しフォルダーを表示する。
+        AutoCheckSelect = 1 # エクスプローラーで項目の選択用チェックボックスを表示する。
       }
     }
     @{
       Path = 'Control Panel\Mouse'
       Kind = 'String'
       Values = @{
-        MouseSensitivity = '20'
-        MouseSpeed = '0'     # Disable Enhance pointer precision.
-        MouseThreshold1 = '0'
-        MouseThreshold2 = '0'
+        MouseSensitivity = '20' # マウスポインターの速度を最大（20）にする。
+        MouseSpeed = '0'        # 「ポインターの精度を高める」（マウス加速）をオフにする。
+        MouseThreshold1 = '0'   # マウス加速の第1しきい値を、加速オフ時の値（0）にする。
+        MouseThreshold2 = '0'   # マウス加速の第2しきい値を、加速オフ時の値（0）にする。
       }
     }
     @{
       Path = 'Control Panel\Desktop'
       Kind = 'String'
-      Values = @{ WheelScrollLines = '5' }
+      Values = @{
+        WheelScrollLines = '5' # マウスホイールの1目盛りで5行スクロールする。
+      }
     }
     @{
       Path = "$CurrentVersion\PrecisionTouchPad"
       Kind = 'DWord'
       Values = @{
-        CursorSpeed = 20
-        RightClickZoneEnabled = 0
+        CursorSpeed = 20          # タッチパッドのカーソル速度を最大（20）にする。
+        RightClickZoneEnabled = 0 # タッチパッドの右下を押して右クリックする機能をオフにする。
       }
     }
   )
