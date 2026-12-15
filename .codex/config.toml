@@ -1,10 +1,20 @@
-model = "gpt-6.1-sol"
+# ==========================================
+# モデル・承認・基本動作
+# ==========================================
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 
-sandbox_mode = "workspace-write"
 approval_policy = "on-request"
-approvals_reviewer = "auto_review"        # トップレベルの設定なので、テーブル定義より前に置く。
+approvals_reviewer = "auto_review"
 mcp_oauth_credentials_store = "keyring"
+
+# ==========================================
+# サンドボックス・セキュリティ
+# ==========================================
+sandbox_mode = "workspace-write"
+
+[windows]
+sandbox = "elevated"  # MXCが使えない場合のフォールバック
 
 [sandbox_workspace_write]
 network_access = true
@@ -12,7 +22,11 @@ network_access = true
 [shell_environment_policy]
 exclude = ["*_API_KEY", "*_TOKEN", "*_SECRET"]
 
+# ==========================================
+# 機能・ツール・メモリ
+# ==========================================
 [features]
+prefer_mxc = true     # 対応環境ならMXCを優先する
 js_repl = false
 memories = true
 
@@ -24,6 +38,18 @@ use_memories = true
 web_search = true
 view_images = true
 
+# ==========================================
+# マーケットプレイス・プラグイン
+# ==========================================
+[marketplaces.dotnet-agent-skills]
+source_type = "git"
+source = "https://github.com/dotnet/skills.git"
+
+[marketplaces.dev-process-kit]
+source_type = "git"
+source = "https://github.com/neko3cs/dev-process-kit.git"
+
+# --- OpenAI Bundled ---
 [plugins."computer-use@openai-bundled"]
 enabled = false
 
@@ -36,7 +62,11 @@ enabled = false
 [plugins."visualize@openai-bundled"]
 enabled = true
 
+# --- .NET Agent Skills（不要なものは false にしてもOK） ---
 [plugins."dotnet@dotnet-agent-skills"]
+enabled = true
+
+[plugins."dotnet11@dotnet-agent-skills"]
 enabled = true
 
 [plugins."dotnet-advanced@dotnet-agent-skills"]
@@ -69,25 +99,15 @@ enabled = true
 [plugins."dotnet-upgrade@dotnet-agent-skills"]
 enabled = true
 
-[plugins."dotnet11@dotnet-agent-skills"]
-enabled = true
-
+# --- Custom ---
 [plugins."dev-process-kit@dev-process-kit"]
 enabled = true
 
-[marketplaces.dotnet-agent-skills]
-source_type = "git"
-source = "https://github.com/dotnet/skills.git"
-
-[marketplaces.dev-process-kit]
-source_type = "git"
-source = "https://github.com/neko3cs/dev-process-kit.git"
-
+# ==========================================
+# デスクトップアプリUI
+# ==========================================
 [desktop]
 open-link-in-target-preference = "external-browser"
 
 [desktop.appearanceLightChromeTheme.fonts]
 code = '"HackGen Console NF"'
-
-[windows]
-sandbox = "elevated"
