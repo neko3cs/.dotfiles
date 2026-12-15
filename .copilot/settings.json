@@ -2,7 +2,7 @@
   "autoUpdate": true,
   "banner": "once",
   "effortLevel": "high",
-  "includeCoAuthoredBy": true,
+  "includeCoAuthoredBy": false,
   "model": "gpt-5.5",
   "renderMarkdown": true,
   "respectGitignore": true,
