@@ -1,2 +1,3 @@
 cargo-audit
 cargo-mutants
+create-tauri-app
