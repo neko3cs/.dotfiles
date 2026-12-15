@@ -3,8 +3,14 @@ model_reasoning_effort = "medium"
 
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
-approvals_reviewer = "auto_review"        # トップレベルの設定なので、テーブル定義より前に置く。
+approvals_reviewer = "auto_review"
 mcp_oauth_credentials_store = "keyring"
+
+[features]
+prefer_mxc = true     # 使えればMXCを優先する
+
+[windows]
+sandbox = "elevated"  # MXCが使えない場合の受け皿
 
 [sandbox_workspace_write]
 network_access = true
