@@ -5,8 +5,8 @@ cursor-style-blink = false
 confirm-close-surface = false
 
 # ウィンドウサイズ
-window-width = 150
-window-height = 45
+window-width = 180
+window-height = 55
 
 # テーマ
 theme = "GitHub Light High Contrast"
