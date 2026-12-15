@@ -4,6 +4,80 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+function Set-WindowsDefaults {
+  # HKCU belongs to the account running this bootstrap.
+  $CurrentVersion = 'Software\Microsoft\Windows\CurrentVersion'
+  $Preferences = @(
+    @{
+      Path = "$CurrentVersion\Themes\Personalize"
+      Kind = 'DWord'
+      Values = @{
+        AppsUseLightTheme = 1
+        SystemUsesLightTheme = 1
+      }
+    }
+    @{
+      Path = "$CurrentVersion\Explorer\Advanced"
+      Kind = 'DWord'
+      Values = @{
+        TaskbarAl = 0       # Align the taskbar to the left.
+        TaskbarDa = 0       # Hide the Widgets button.
+        HideFileExt = 0     # Show file extensions.
+        Hidden = 1          # Show hidden files and folders.
+        AutoCheckSelect = 1 # Show item check boxes.
+      }
+    }
+    @{
+      Path = 'Control Panel\Mouse'
+      Kind = 'String'
+      Values = @{
+        MouseSensitivity = '20'
+        MouseSpeed = '0'     # Disable Enhance pointer precision.
+        MouseThreshold1 = '0'
+        MouseThreshold2 = '0'
+      }
+    }
+    @{
+      Path = 'Control Panel\Desktop'
+      Kind = 'String'
+      Values = @{ WheelScrollLines = '5' }
+    }
+    @{
+      Path = "$CurrentVersion\PrecisionTouchPad"
+      Kind = 'DWord'
+      Values = @{
+        CursorSpeed = 20
+        RightClickZoneEnabled = 0
+      }
+    }
+  )
+
+  $CurrentUser = [Microsoft.Win32.Registry]::CurrentUser
+  $Changed = $false
+  foreach ($Preference in $Preferences) {
+    $Key = $CurrentUser.OpenSubKey($Preference.Path, $true)
+    if ($null -eq $Key) {
+      $Key = $CurrentUser.CreateSubKey($Preference.Path)
+    }
+    try {
+      $Kind = [Microsoft.Win32.RegistryValueKind]$Preference.Kind
+      foreach ($Entry in $Preference.Values.GetEnumerator()) {
+        $Actual = $Key.GetValue($Entry.Key)
+        if ($null -eq $Actual -or $Key.GetValueKind($Entry.Key) -ne $Kind -or $Actual -ne $Entry.Value) {
+          $Key.SetValue($Entry.Key, $Entry.Value, $Kind)
+          $Changed = $true
+        }
+      }
+    } finally {
+      $Key.Dispose()
+    }
+  }
+
+  if ($Changed) {
+    Write-Host 'Windows preferences saved. Sign out and back in to apply all changes.'
+  }
+}
+
 function Set-Wsl2Fedora {
   $env:WSL_UTF8 = "1"
   $Distro = "FedoraLinux-43"
@@ -103,6 +177,7 @@ try {
   Write-Error "git is not installed. Install it with:`nwinget install --silent --exact --id Git.Git"
 }
 
+Set-WindowsDefaults
 (Get-Content (Join-Path $PSScriptRoot 'msstore-apps.json') | ConvertFrom-Json).Apps.Id | ForEach-Object { store install $_ }
 winget import `
   --import-file (Join-Path $PSScriptRoot 'winget-package.json') `
