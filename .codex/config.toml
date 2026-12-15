@@ -3,9 +3,7 @@ model_reasoning_effort = "medium"
 
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
-# 「代わりに承認」: 承認が必要な操作は自動レビューへ回す。
-# トップレベルの設定なので、テーブル定義より前に置く。
-approvals_reviewer = "auto_review"
+approvals_reviewer = "auto_review"        # トップレベルの設定なので、テーブル定義より前に置く。
 mcp_oauth_credentials_store = "keyring"
 
 [sandbox_workspace_write]
@@ -85,5 +83,11 @@ source = "https://github.com/dotnet/skills.git"
 source_type = "git"
 source = "https://github.com/neko3cs/dev-process-kit.git"
 
+[desktop]
+open-link-in-target-preference = "external-browser"
+
 [desktop.appearanceLightChromeTheme.fonts]
 code = '"HackGen Console NF"'
+
+[windows]
+sandbox = "elevated"
