@@ -136,6 +136,9 @@
     }
   },
   "language": "Japanese",
+  "attribution": {
+    "commit": "Assisted-by: Claude Code"
+  },
   "sandbox": {
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
