@@ -14,6 +14,7 @@ if ($IsWindows)
       "$HOME/.claude",
       "$HOME/.codex/rules",
       $GrokConfigDir,
+      "$HOME/.cursor",
       "$HOME/.copilot",
       "$HOME/.gemini/config",
       "$HOME/.gemini/antigravity-cli",
@@ -36,8 +37,10 @@ if ($IsWindows)
     Copy-Item -Force -Path $PSScriptRoot\.codex\config.toml -Destination $HOME/.codex/config.toml | Out-Null
     # Windows ネイティブでは Grok の OS レベル Sandbox を使えない。
     $GrokConfig = Get-Content -Raw -LiteralPath "$PSScriptRoot/.grok/config.toml" -ErrorAction Stop
-    $GrokConfig -creplace '(?m)^profile = "strict"(?=\r?$)', 'profile = "off"' |
+    $GrokConfig -creplace '(?m)^profile = "workspace"(?=\r?$)', 'profile = "off"' |
         Set-Content -LiteralPath (Join-Path $GrokConfigDir 'config.toml') -Encoding utf8 -NoNewline -ErrorAction Stop
+    New-Item -ItemType SymbolicLink -Force -Path $HOME/.cursor/permissions.json -Value $PSScriptRoot\.cursor\permissions.json | Out-Null
+    New-Item -ItemType SymbolicLink -Force -Path $HOME/.cursor/sandbox.json -Value $PSScriptRoot\.cursor\sandbox.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/settings.json -Value $PSScriptRoot\.copilot\settings.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/copilot-instructions.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.gemini/GEMINI.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null

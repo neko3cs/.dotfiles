@@ -4,7 +4,7 @@ permission_mode = "auto"
 
 [sandbox]
 # Windows ネイティブでは Set-DotFiles.ps1 が配備時に off にする。
-profile = "strict"
+profile = "workspace"
 auto_allow_bash = false
 
 [permission]
