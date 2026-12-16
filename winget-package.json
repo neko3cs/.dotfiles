@@ -143,6 +143,9 @@
         },
         {
           "PackageIdentifier": "xAI.GrokBuild"
+        },
+        {
+          "PackageIdentifier": "yang991178.fluent-reader"
         }
       ],
       "SourceDetails": {
