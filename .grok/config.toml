@@ -1,0 +1,112 @@
+# Grok Build Terminal UI のユーザー設定。配備先は ~/.grok/config.toml。
+[ui]
+permission_mode = "auto"
+
+[sandbox]
+# Windows ネイティブでは Set-DotFiles.ps1 が配備時に off にする。
+profile = "workspace"
+auto_allow_bash = false
+
+[permission]
+# 日常的な Git 操作と、Claude Code で確認を省いている開発ツール。
+allow = [
+  "WebSearch",
+  "Bash(git status)",
+  "Bash(git diff)",
+  "Bash(git log)",
+  "Bash(git commit)",
+  "Bash(git push*)",
+  "Bash(gh pr create)",
+  "Bash(gh pr edit)",
+  "Bash(gh pr view)",
+  "Bash(gh pr list)",
+  "Bash(gh pr checks)",
+  "Bash(gh pr diff)",
+  "Bash(gh issue create)",
+  "Bash(gh issue edit)",
+  "Bash(gh issue view)",
+  "Bash(gh issue list)",
+  "Bash(xcodebuild test)",
+  "Bash(swiftlint --quiet)",
+  "Bash(xcrun xccov)",
+  "Bash(xcrun simctl list)",
+]
+
+# プロジェクトの依存関係に変更を加える操作は確認する。
+ask = [
+  "Bash(pnpm add)",
+  "Bash(uv add)",
+  "Bash(uv pip install)",
+  "Bash(pip install)",
+  "Bash(pip3 install)",
+  "Bash(dotnet tool install)",
+]
+
+# Claude Code と Codex の禁止対象を反映する。deny は ask と allow に優先する。
+deny = [
+  # メールと Google Workspace
+  "Bash(gws)",
+  "Bash(mail)",
+  "Bash(sendmail)",
+  # Git と GitHub
+  "Bash(git reset)",
+  "Bash(git rebase)",
+  "Bash(git clean)",
+  "Bash(gh auth)",
+  "Bash(gh secret)",
+  "Bash(gh repo delete)",
+  "Bash(gh api *-X DELETE*)",
+  "Bash(gh api *-XDELETE*)",
+  "Bash(gh api *--method DELETE*)",
+  "Bash(gh api *--method=DELETE*)",
+  "Bash(gh api graphql*delete*)",
+  # インフラと削除 API
+  "Bash(terraform destroy)",
+  "Bash(docker system prune)",
+  "Bash(curl *-X DELETE*)",
+  "Bash(curl *-XDELETE*)",
+  "Bash(curl *--request DELETE*)",
+  "Bash(curl *--request=DELETE*)",
+  "Bash(aws * delete*)",
+  "Bash(aws * destroy*)",
+  "Bash(aws * terminate*)",
+  "Bash(gcloud * delete*)",
+  "Bash(gcloud * destroy*)",
+  "Bash(gcloud * terminate*)",
+  "Bash(az * delete*)",
+  "Bash(az * destroy*)",
+  "Bash(az * terminate*)",
+  # パッケージ公開とマシン全体の環境変更
+  "Bash(npm publish)",
+  "Bash(npm install *-g)",
+  "Bash(npm install *-g *)",
+  "Bash(npm install *--global)",
+  "Bash(npm install *--global *)",
+  "Bash(brew install)",
+  "Bash(brew uninstall)",
+  "Bash(brew upgrade)",
+  "Bash(winget install)",
+  "Bash(winget uninstall)",
+  "Bash(winget upgrade)",
+  "Bash(cargo install)",
+  "Bash(cargo uninstall)",
+  "Bash(dotnet tool install *-g)",
+  "Bash(dotnet tool install *-g *)",
+  "Bash(dotnet tool install *--global)",
+  "Bash(dotnet tool install *--global *)",
+  "Bash(dotnet tool uninstall *-g)",
+  "Bash(dotnet tool uninstall *-g *)",
+  "Bash(dotnet tool uninstall *--global)",
+  "Bash(dotnet tool uninstall *--global *)",
+  "Bash(dotnet tool update *-g)",
+  "Bash(dotnet tool update *-g *)",
+  "Bash(dotnet tool update *--global)",
+  "Bash(dotnet tool update *--global *)",
+  # Grok のツール権限で機密ファイルへのアクセスを拒否する。
+  "Read(**/.env*)",
+  "Edit(**/.env*)",
+  "Read(**/secrets/**)",
+  "Edit(**/secrets/**)",
+  "Read(**/credentials.json)",
+  "Edit(**/credentials.json)",
+]

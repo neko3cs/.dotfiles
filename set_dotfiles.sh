@@ -33,6 +33,14 @@ ln -sf $SCRIPT_ROOT/AGENTS.global.md $HOME/.codex/AGENTS.md
 ln -sf $SCRIPT_ROOT/.codex/hooks.json $HOME/.codex/hooks.json
 ln -sf $SCRIPT_ROOT/.codex/rules/custom.rules $HOME/.codex/rules/custom.rules
 cp -f $SCRIPT_ROOT/.codex/config.toml $HOME/.codex/config.toml
+# Grok Build Terminal UI
+GROK_CONFIG_DIR="${GROK_HOME:-$HOME/.grok}"
+mkdir -p "$GROK_CONFIG_DIR"
+cp -f "$SCRIPT_ROOT/.grok/config.toml" "$GROK_CONFIG_DIR/config.toml"
+# Grok Build GUI (Cursor)
+mkdir -p $HOME/.cursor
+ln -sf $SCRIPT_ROOT/.cursor/permissions.json $HOME/.cursor/permissions.json
+ln -sf $SCRIPT_ROOT/.cursor/sandbox.json $HOME/.cursor/sandbox.json
 # GitHub Copilot
 mkdir -p $HOME/.copilot
 ln -sf $SCRIPT_ROOT/.copilot/settings.json $HOME/.copilot/settings.json

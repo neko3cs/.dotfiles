@@ -1,0 +1,12 @@
+{
+  "type": "workspace_readwrite",
+  "readBoundary": "workspace",
+  "networkPolicy": {
+    "default": "deny",
+    "allow": [
+      "github.com",
+      "*.github.com",
+      "*.githubusercontent.com"
+    ]
+  }
+}

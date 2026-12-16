@@ -1,0 +1,17 @@
+{
+  "terminalAllowlist": [
+    "git status",
+    "git ls-files",
+    "git rev-parse --show-toplevel"
+  ],
+  "autoRun": {
+    "block_instructions": [
+      "gws、mail、sendmail による操作は自動承認しない。",
+      "git reset、git rebase、git clean、gh auth、gh secret、GitHub リポジトリの削除、GitHub API の削除リクエストや GraphQL の削除操作は自動承認しない。",
+      "Terraform の destroy、Docker の system prune、AWS・Google Cloud・Azure のリソース削除や停止、HTTP DELETE リクエストは自動承認しない。",
+      "パッケージの公開、グローバルなパッケージやツールのインストール・更新・削除は自動承認しない。",
+      "プロジェクトの依存関係を追加・削除する場合や、依存関係ファイルを更新する場合は、ターミナルコマンドを自動承認せず、ユーザーに確認する。",
+      "ワークスペース外のファイルへのアクセス、認証情報・環境変数ファイル・機密ディレクトリの読み書きや転送を伴うツール呼び出しは自動承認しない。"
+    ]
+  }
+}

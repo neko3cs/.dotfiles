@@ -48,6 +48,7 @@ the repo root — do not create directories for them.
 ```
 .claude/settings.json   .copilot/settings.json
 .codex/{config.toml, hooks.json, rules/custom.rules, codex-guard.py}
+.cursor/{permissions.json, sandbox.json}   .grok/config.toml
 .gemini/{config/{config.json, skills.json}, antigravity-cli/settings.json}
 .config/{ghostty/config, bat/config, nvim/init.lua,
          powershell/Microsoft.PowerShell_profile.ps1}
@@ -66,7 +67,7 @@ antigravity-plugins.txt
 | `AGENTS.global.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md`, `~/.gemini/GEMINI.md` |
 
 **Copied instead of symlinked** (everything else is `ln -sf`): `.codex/config.toml`,
-`.gemini/config/config.json`, `.gemini/antigravity-cli/settings.json`,
+`.grok/config.toml`, `.gemini/config/config.json`, `.gemini/antigravity-cli/settings.json`,
 `.config/powershell/Microsoft.PowerShell_profile.ps1`
 
 **Not deployed**: `vscode-settings.json` and `.vssettings` are reference snapshots for manual
