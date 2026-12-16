@@ -3,10 +3,17 @@ Set-StrictMode -Version Latest
 
 if ($IsWindows)
 {
+    $GrokConfigDir = "$HOME/.grok"
+    if ($env:GROK_HOME)
+    {
+        $GrokConfigDir = $env:GROK_HOME
+    }
+
     # symlink の親ディレクトリが無いと New-Item が失敗するため先に作る
     $Dirs = @(
       "$HOME/.claude",
       "$HOME/.codex/rules",
+      $GrokConfigDir,
       "$HOME/.copilot",
       "$HOME/.gemini/config",
       "$HOME/.gemini/antigravity-cli",
@@ -27,6 +34,10 @@ if ($IsWindows)
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.codex/hooks.json -Value $PSScriptRoot\.codex\hooks.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.codex/rules/custom.rules -Value $PSScriptRoot\.codex\rules\custom.rules | Out-Null
     Copy-Item -Force -Path $PSScriptRoot\.codex\config.toml -Destination $HOME/.codex/config.toml | Out-Null
+    # Windows ネイティブでは Grok の OS レベル Sandbox を使えない。
+    $GrokConfig = Get-Content -Raw -LiteralPath "$PSScriptRoot/.grok/config.toml" -ErrorAction Stop
+    $GrokConfig -creplace '(?m)^profile = "strict"(?=\r?$)', 'profile = "off"' |
+        Set-Content -LiteralPath (Join-Path $GrokConfigDir 'config.toml') -Encoding utf8 -NoNewline -ErrorAction Stop
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/settings.json -Value $PSScriptRoot\.copilot\settings.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/copilot-instructions.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.gemini/GEMINI.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null
