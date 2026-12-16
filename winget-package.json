@@ -16,6 +16,9 @@
           "PackageIdentifier": "Amazon.AWSCLI"
         },
         {
+          "PackageIdentifier": "Anysphere.Cursor"
+        },
+        {
           "PackageIdentifier": "Anthropic.Claude"
         },
         {
@@ -137,6 +140,9 @@
         },
         {
           "PackageIdentifier": "waterlan.dos2unix"
+        },
+        {
+          "PackageIdentifier": "xAI.GrokBuild"
         }
       ],
       "SourceDetails": {
