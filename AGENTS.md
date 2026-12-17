@@ -49,6 +49,7 @@ the repo root — do not create directories for them.
 .claude/settings.json   .copilot/settings.json
 .codex/{config.toml, hooks.json, rules/custom.rules, codex-guard.py}
 .cursor/{permissions.json, sandbox.json}   .grok/config.toml
+.cursor/plugins/local/dotfiles-global-rules/.cursor-plugin/plugin.json
 .gemini/{config/{config.json, skills.json}, antigravity-cli/settings.json}
 .config/{ghostty/config, bat/config, nvim/init.lua,
          powershell/Microsoft.PowerShell_profile.ps1}
@@ -64,7 +65,10 @@ antigravity-plugins.txt
 
 | File | Deployed to |
 |---|---|
-| `AGENTS.global.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md`, `~/.gemini/GEMINI.md` |
+| `AGENTS.global.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.copilot/copilot-instructions.md`, `~/.gemini/GEMINI.md`, `${GROK_HOME:-~/.grok}/rules/agents-global.md`, `~/.cursor/plugins/local/dotfiles-global-rules/rules/agents-global.mdc` |
+
+Cursor discovers the rule through the `dotfiles-global-rules` local plugin when local plugin imports
+are allowed. The `alwaysApply` frontmatter in `AGENTS.global.md` makes the Cursor rule apply to every chat.
 
 **Copied instead of symlinked** (everything else is `ln -sf`): `.codex/config.toml`,
 `.grok/config.toml`, `.gemini/config/config.json`, `.gemini/antigravity-cli/settings.json`,

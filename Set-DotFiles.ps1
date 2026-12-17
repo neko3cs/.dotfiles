@@ -8,13 +8,15 @@ if ($IsWindows)
     {
         $GrokConfigDir = $env:GROK_HOME
     }
+    $CursorPluginDir = "$HOME/.cursor/plugins/local/dotfiles-global-rules"
 
     # symlink の親ディレクトリが無いと New-Item が失敗するため先に作る
     $Dirs = @(
       "$HOME/.claude",
       "$HOME/.codex/rules",
-      $GrokConfigDir,
-      "$HOME/.cursor",
+      "$GrokConfigDir/rules",
+      "$CursorPluginDir/.cursor-plugin",
+      "$CursorPluginDir/rules",
       "$HOME/.copilot",
       "$HOME/.gemini/config",
       "$HOME/.gemini/antigravity-cli",
@@ -39,8 +41,11 @@ if ($IsWindows)
     $GrokConfig = Get-Content -Raw -LiteralPath "$PSScriptRoot/.grok/config.toml" -ErrorAction Stop
     $GrokConfig -creplace '(?m)^profile = "workspace"(?=\r?$)', 'profile = "off"' |
         Set-Content -LiteralPath (Join-Path $GrokConfigDir 'config.toml') -Encoding utf8 -NoNewline -ErrorAction Stop
+    New-Item -ItemType SymbolicLink -Force -Path "$GrokConfigDir/rules/agents-global.md" -Value "$PSScriptRoot/AGENTS.global.md" | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.cursor/permissions.json -Value $PSScriptRoot\.cursor\permissions.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.cursor/sandbox.json -Value $PSScriptRoot\.cursor\sandbox.json | Out-Null
+    New-Item -ItemType SymbolicLink -Force -Path "$CursorPluginDir/.cursor-plugin/plugin.json" -Value "$PSScriptRoot/.cursor/plugins/local/dotfiles-global-rules/.cursor-plugin/plugin.json" | Out-Null
+    New-Item -ItemType SymbolicLink -Force -Path "$CursorPluginDir/rules/agents-global.mdc" -Value "$PSScriptRoot/AGENTS.global.md" | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/settings.json -Value $PSScriptRoot\.copilot\settings.json | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.copilot/copilot-instructions.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null
     New-Item -ItemType SymbolicLink -Force -Path $HOME/.gemini/GEMINI.md -Value $PSScriptRoot\AGENTS.global.md | Out-Null
