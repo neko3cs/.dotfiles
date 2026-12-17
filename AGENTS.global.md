@@ -1,3 +1,7 @@
+---
+alwaysApply: true
+---
+
 # Global AI Agent Instructions
 
 ## Communication

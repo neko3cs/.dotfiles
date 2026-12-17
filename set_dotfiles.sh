@@ -3,7 +3,7 @@
 SCRIPT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 # 設定ファイルは配置先と同じフォルダ構成でリポジトリに置いてある。
-# 例外は AGENTS.global.md (配置先が4箇所あるため単一のミラーパスに置けない)。
+# 例外は AGENTS.global.md (複数の配置先があるため単一のミラーパスに置けない)。
 
 # .zshrc
 ln -sf $SCRIPT_ROOT/.zshrc $HOME/.zshrc
@@ -35,12 +35,16 @@ ln -sf $SCRIPT_ROOT/.codex/rules/custom.rules $HOME/.codex/rules/custom.rules
 cp -f $SCRIPT_ROOT/.codex/config.toml $HOME/.codex/config.toml
 # Grok Build Terminal UI
 GROK_CONFIG_DIR="${GROK_HOME:-$HOME/.grok}"
-mkdir -p "$GROK_CONFIG_DIR"
+mkdir -p "$GROK_CONFIG_DIR/rules"
 cp -f "$SCRIPT_ROOT/.grok/config.toml" "$GROK_CONFIG_DIR/config.toml"
+ln -sf "$SCRIPT_ROOT/AGENTS.global.md" "$GROK_CONFIG_DIR/rules/agents-global.md"
 # Grok Build GUI (Cursor)
-mkdir -p $HOME/.cursor
+CURSOR_PLUGIN_DIR="$HOME/.cursor/plugins/local/dotfiles-global-rules"
+mkdir -p "$CURSOR_PLUGIN_DIR/.cursor-plugin" "$CURSOR_PLUGIN_DIR/rules"
 ln -sf $SCRIPT_ROOT/.cursor/permissions.json $HOME/.cursor/permissions.json
 ln -sf $SCRIPT_ROOT/.cursor/sandbox.json $HOME/.cursor/sandbox.json
+ln -sf "$SCRIPT_ROOT/.cursor/plugins/local/dotfiles-global-rules/.cursor-plugin/plugin.json" "$CURSOR_PLUGIN_DIR/.cursor-plugin/plugin.json"
+ln -sf "$SCRIPT_ROOT/AGENTS.global.md" "$CURSOR_PLUGIN_DIR/rules/agents-global.mdc"
 # GitHub Copilot
 mkdir -p $HOME/.copilot
 ln -sf $SCRIPT_ROOT/.copilot/settings.json $HOME/.copilot/settings.json
