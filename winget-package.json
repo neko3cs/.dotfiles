@@ -61,6 +61,9 @@
           "PackageIdentifier": "Google.Chrome"
         },
         {
+          "PackageIdentifier": "Google.GeminiDesktop"
+        },
+        {
           "PackageIdentifier": "Hashicorp.Terraform"
         },
         {
