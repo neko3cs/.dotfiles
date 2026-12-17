@@ -22,3 +22,4 @@ Use the fixed agent name (no email address) regardless of the model in use.
 | Claude Code | `Assisted-by: Claude Code` |
 | Codex | `Assisted-by: Codex` |
 | GitHub Copilot | `Assisted-by: GitHub Copilot` |
+| Grok Build | `Assisted-by: Grok Build` |
