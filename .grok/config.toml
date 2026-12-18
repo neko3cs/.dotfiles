@@ -1,6 +1,9 @@
 # Grok Build Terminal UI のユーザー設定。配備先は ~/.grok/config.toml。
 [ui]
 permission_mode = "auto"
+theme = "auto"
+auto_dark_theme = "tokyonight"
+auto_light_theme = "grokday"
 
 [sandbox]
 # Windows ネイティブでは Set-DotFiles.ps1 が配備時に off にする。
