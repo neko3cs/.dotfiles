@@ -1,7 +1,7 @@
 # ==========================================
 # モデル・承認・基本動作
 # ==========================================
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 
 approval_policy = "on-request"
