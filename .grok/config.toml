@@ -113,3 +113,7 @@ deny = [
   "Read(**/credentials.json)",
   "Edit(**/credentials.json)",
 ]
+
+[hints]
+new_session_worktree_mode = "never"
+fork_worktree_mode = "never"

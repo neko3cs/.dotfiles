@@ -15,6 +15,10 @@ When writing documentation files:
 
 Internal reasoning may be in English.
 
+## Git worktrees
+
+Work in the current checkout. Do not create a Git worktree or request worktree isolation for a subagent unless the user explicitly asks for it.
+
 ## Commits
 
 When creating a commit, append your agent's corresponding trailer below to the end of the commit message.
