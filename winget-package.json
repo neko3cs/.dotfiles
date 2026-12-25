@@ -31,6 +31,9 @@
           "PackageIdentifier": "CubeSoft.CubePDFUtility"
         },
         {
+          "PackageIdentifier": "Discord.Discord"
+        },
+        {
           "PackageIdentifier": "EclipseAdoptium.Temurin.17.JDK"
         },
         {
