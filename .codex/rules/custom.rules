@@ -1,3 +1,13 @@
+# --- allow ---
+
+prefix_rule(
+    pattern = ["claude"],
+    decision = "allow",
+    justification = "Claude Code CLI の実行は確認を省く",
+    match = ["claude -p \"hello\"", "claude --version"],
+    not_match = ["claude-code --version"],
+)
+
 # --- forbidden ---
 
 prefix_rule(

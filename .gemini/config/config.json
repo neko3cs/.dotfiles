@@ -20,7 +20,8 @@
         "command(regex:xcodebuild test(\\s[\\s\\S]*)?)",
         "command(regex:swiftlint --quiet(\\s[\\s\\S]*)?)",
         "command(regex:xcrun xccov(\\s[\\s\\S]*)?)",
-        "command(regex:xcrun simctl list(\\s[\\s\\S]*)?)"
+        "command(regex:xcrun simctl list(\\s[\\s\\S]*)?)",
+        "command(regex:claude(\\s[\\s\\S]*)?)"
       ],
       "ask": [
         "command(regex:.*curl.*-X\\s?DELETE.*)",
