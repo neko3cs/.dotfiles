@@ -3,9 +3,7 @@ angular.ng-template
 bierner.markdown-mermaid
 bradlc.vscode-tailwindcss
 davidanson.vscode-markdownlint
-dbaeumer.vscode-eslint
 docker.docker
-esbenp.prettier-vscode
 github.vscode-pull-request-github
 golang.go
 gruntfuggly.todo-tree
@@ -30,7 +28,7 @@ ms-python.vscode-python-envs
 ms-vscode-remote.remote-containers
 ms-vscode.powershell
 ms-vsliveshare.vsliveshare
-oderwat.indent-rainbow
+oxc.oxc-vscode
 pkief.material-icon-theme
 redhat.vscode-yaml
 richie5um2.vscode-sort-json
