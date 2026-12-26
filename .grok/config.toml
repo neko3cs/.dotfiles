@@ -33,6 +33,7 @@ allow = [
   "Bash(swiftlint --quiet)",
   "Bash(xcrun xccov)",
   "Bash(xcrun simctl list)",
+  "Bash(claude)",
 ]
 
 # プロジェクトの依存関係に変更を加える操作は確認する。
