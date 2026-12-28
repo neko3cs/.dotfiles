@@ -31,3 +31,8 @@ Use the fixed agent name (no email address) regardless of the model in use.
 | Codex | `Assisted-by: Codex` |
 | GitHub Copilot | `Assisted-by: GitHub Copilot` |
 | Grok Build | `Assisted-by: Grok Build` |
+
+## Pull requests
+
+When given a task that changes files inside a Git repository, carry it through to opening a pull request unless something prevents it.
+Do not ask whether to open one. This does not apply to work outside a Git repository.
