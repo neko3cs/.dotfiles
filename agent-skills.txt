@@ -2,4 +2,5 @@ angular/skills
 hashicorp/agent-skills
 microsoft/typescript-skills
 neko3cs/FP-Studio
+neko3cs/ngx-fluentui-angular
 neko3cs/skills
